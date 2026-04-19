@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Slider TMDb Responsive</title>
+<title>Slider TMDb</title>
 
 <style>
 body {
@@ -11,7 +11,6 @@ body {
 }
 
 .slider {
-    position: relative;
     width: 100vw;
     height: 100vh;
 }
@@ -21,30 +20,13 @@ body {
     height: 100%;
     object-fit: cover;
 }
-
-.boton {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0,0,0,0.5);
-    border: none;
-    color: white;
-    font-size: 30px;
-    cursor: pointer;
-    padding: 10px;
-}
-
-.izq { left: 10px; }
-.der { right: 10px; }
 </style>
 </head>
 
 <body>
 
 <div class="slider">
-    <button class="boton izq" onclick="anterior()">❮</button>
     <img id="imagen" src="">
-    <button class="boton der" onclick="siguiente()">❯</button>
 </div>
 
 <script>
@@ -52,40 +34,24 @@ const API_KEY = "3bb0a4c59f39f2ef1c5fc9f56dd3a9ad";
 
 let peliculas = [];
 let indice = 0;
-let intervalo;
 
+// cargar películas
 fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}`)
   .then(res => res.json())
   .then(data => {
     peliculas = data.results.filter(p => p.poster_path);
     mostrarImagen();
-    iniciarAutoplay();
+
+    // autoplay cada 10 segundos
+    setInterval(() => {
+        indice = (indice + 1) % peliculas.length;
+        mostrarImagen();
+    }, 10000);
   });
 
 function mostrarImagen() {
     const img = document.getElementById("imagen");
     img.src = "https://image.tmdb.org/t/p/original" + peliculas[indice].poster_path;
-}
-
-function siguiente() {
-    indice = (indice + 1) % peliculas.length;
-    mostrarImagen();
-    reiniciarAutoplay();
-}
-
-function anterior() {
-    indice = (indice - 1 + peliculas.length) % peliculas.length;
-    mostrarImagen();
-    reiniciarAutoplay();
-}
-
-function iniciarAutoplay() {
-    intervalo = setInterval(siguiente, 10000);
-}
-
-function reiniciarAutoplay() {
-    clearInterval(intervalo);
-    iniciarAutoplay();
 }
 </script>
 
