@@ -2,25 +2,24 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Slider TMDb</title>
+<title>Slider TMDb Responsive</title>
 
 <style>
 body {
     margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+    overflow: hidden;
 }
 
 .slider {
     position: relative;
-    width: 300px;
+    width: 100vw;
+    height: 100vh;
 }
 
 .slider img {
     width: 100%;
-    border-radius: 10px;
+    height: 100%;
+    object-fit: cover;
 }
 
 .boton {
@@ -30,13 +29,13 @@ body {
     background: rgba(0,0,0,0.5);
     border: none;
     color: white;
-    font-size: 25px;
+    font-size: 30px;
     cursor: pointer;
-    padding: 8px;
+    padding: 10px;
 }
 
-.izq { left: -40px; }
-.der { right: -40px; }
+.izq { left: 10px; }
+.der { right: 10px; }
 </style>
 </head>
 
@@ -65,7 +64,7 @@ fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}`)
 
 function mostrarImagen() {
     const img = document.getElementById("imagen");
-    img.src = "https://image.tmdb.org/t/p/w500" + peliculas[indice].poster_path;
+    img.src = "https://image.tmdb.org/t/p/original" + peliculas[indice].poster_path;
 }
 
 function siguiente() {
@@ -81,9 +80,7 @@ function anterior() {
 }
 
 function iniciarAutoplay() {
-    intervalo = setInterval(() => {
-        siguiente();
-    }, 10000);
+    intervalo = setInterval(siguiente, 10000);
 }
 
 function reiniciarAutoplay() {
